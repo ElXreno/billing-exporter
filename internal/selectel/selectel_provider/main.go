@@ -38,7 +38,7 @@ func (p *SelectelProvider) GetBalances() (*selectel_balance.BalancesResponse, er
 	log.Debug().Msg("Fetching balances...")
 	req, err := http.NewRequest(http.MethodGet, fmt.Sprintf("%s/%s", selectel_balance.SELECTEL_API, selectel_balance.SELECTEL_API_BALANCES_ENDPOINT), nil)
 	if err != nil {
-		log.Error().Err(err).Msg("Got an error with httpreq: %s")
+		log.Error().Err(err).Msg("Got an error with httpreq")
 		return nil, err
 	}
 
@@ -46,10 +46,18 @@ func (p *SelectelProvider) GetBalances() (*selectel_balance.BalancesResponse, er
 
 	resp, err := p.client.Do(req)
 	if err != nil {
-		log.Error().Err(err).Msg("Failed to send balances request: %s")
+		log.Error().Err(err).Msg("Failed to send balances request")
 		return nil, err
 	}
 	defer resp.Body.Close()
+
+	log.Debug().Msg("Request completed")
+
+	if resp.StatusCode != 200 {
+		err := errors.New("Balances request returned non-200 status code")
+		log.Error().Str("selectel-request-status-code", resp.Status).Err(err).Msg("")
+		return nil, err
+	}
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {

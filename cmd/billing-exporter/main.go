@@ -17,13 +17,13 @@ func main() {
 	selectel_provider, err := selectel_provider.New()
 
 	if err != nil {
-		log.Error().Err(err)
+		log.Error().Err(err).Msg("")
 		return
 	}
 
 	balance, err := selectel_provider.GetBalances()
 	if err != nil {
-		log.Error().Err(err)
+		log.Error().Err(err).Msg("")
 		return
 	}
 
