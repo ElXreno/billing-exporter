@@ -23,7 +23,7 @@ func New() (*SelectelProvider, error) {
 	selectel_auth_token, exists := os.LookupEnv(SELECTEL_AUTH_TOKEN_ENV)
 
 	if !exists {
-		err := errors.New(fmt.Sprintf("%s env variable is not defined", SELECTEL_AUTH_TOKEN_ENV))
+		err := fmt.Errorf("%s env variable is not defined", SELECTEL_AUTH_TOKEN_ENV)
 		log.Fatal().Err(err)
 		return nil, err
 	}
