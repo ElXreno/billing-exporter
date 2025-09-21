@@ -59,7 +59,7 @@
           };
 
           apps = {
-            billing-exporter = {
+            default = {
               type = "app";
               program = "${billing-exporter}/bin/${name}";
             };
