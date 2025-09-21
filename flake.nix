@@ -37,7 +37,7 @@
             version = "0.1.0";
             src = ./.;
 
-            vendorHash = null;
+            vendorHash = "sha256-nZu9e6jKHZ2ndhWCjIbrGjy7qRBOsdrteM10btV6+qo=";
           };
 
           dockerImage = pkgs.dockerTools.streamLayeredImage {

@@ -1,0 +1,111 @@
+{
+  "status": "success",
+  "data": {
+    "settings": {
+      "mode": "prepay",
+      "avaliable_billings": [
+        "primary"
+      ],
+      "avaliable_balances": [
+        "main",
+        "vk_rub",
+        "bonus"
+      ],
+      "currency": "rub",
+      "full_user": true
+    },
+    "billings": [
+      {
+        "billing_type": "primary",
+        "balances_values_sum": 14286999,
+        "debt": [
+          {
+            "service_id": 600500,
+            "service_type": "cdn",
+            "debt_value": 0
+          },
+          {
+            "service_id": 1400500,
+            "service_type": "inference",
+            "debt_value": 0
+          },
+          {
+            "service_id": 500500,
+            "service_type": "vmware",
+            "debt_value": 0
+          },
+          {
+            "service_id": 12000500,
+            "service_type": "private_storage",
+            "debt_value": 0
+          },
+          {
+            "service_id": 700500,
+            "service_type": "mks",
+            "debt_value": 0
+          },
+          {
+            "service_id": 1000500,
+            "service_type": "craas",
+            "debt_value": 0
+          },
+          {
+            "service_id": 300500,
+            "service_type": "vpc",
+            "debt_value": 0
+          },
+          {
+            "service_id": 900500,
+            "service_type": "serverless",
+            "debt_value": 0
+          },
+          {
+            "service_id": 200500,
+            "service_type": "storage",
+            "debt_value": 0
+          },
+          {
+            "service_id": 800500,
+            "service_type": "dbaas",
+            "debt_value": 0
+          },
+          {
+            "service_id": 1100500,
+            "service_type": "ones",
+            "debt_value": 0
+          },
+          {
+            "service_id": 1200500,
+            "service_type": "mobfarm",
+            "debt_value": 0
+          },
+          {
+            "service_id": 1300500,
+            "service_type": "ses",
+            "debt_value": 0
+          }
+        ],
+        "final_sum": 14286999,
+        "debt_sum": 0,
+        "balances": [
+          {
+            "balance_id": 1111111,
+            "balance_type": "main",
+            "value": 14286999
+          },
+          {
+            "balance_id": 1111112,
+            "balance_type": "vk_rub",
+            "value": 0
+          },
+          {
+            "balance_id": 1111113,
+            "balance_type": "bonus",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "debt_status": "Success"
+  }
+}

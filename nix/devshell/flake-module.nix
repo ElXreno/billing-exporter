@@ -20,7 +20,6 @@
         commands = with pkgs; [
           { package = heaptrack; }
           { package = quicktype; category = "Go"; }
-          { package = go-licenses; category = "Go"; }
         ];
 
         packages = [ ];

@@ -1,0 +1,163 @@
+{
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "$ref": "#/definitions/V3BalancesSchema",
+    "definitions": {
+        "V3BalancesSchema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "status": {
+                    "type": "string"
+                },
+                "data": {
+                    "$ref": "#/definitions/Data"
+                }
+            },
+            "required": [
+                "data",
+                "status"
+            ],
+            "title": "V3BalancesSchema"
+        },
+        "Data": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "settings": {
+                    "$ref": "#/definitions/Settings"
+                },
+                "billings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Billing"
+                    }
+                },
+                "debt_status": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "billings",
+                "debt_status",
+                "settings"
+            ],
+            "title": "Data"
+        },
+        "Billing": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "billing_type": {
+                    "type": "string"
+                },
+                "balances_values_sum": {
+                    "type": "integer"
+                },
+                "debt": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Debt"
+                    }
+                },
+                "final_sum": {
+                    "type": "integer"
+                },
+                "debt_sum": {
+                    "type": "integer"
+                },
+                "balances": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Balance"
+                    }
+                }
+            },
+            "required": [
+                "balances",
+                "balances_values_sum",
+                "billing_type",
+                "debt",
+                "debt_sum",
+                "final_sum"
+            ],
+            "title": "Billing"
+        },
+        "Balance": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "balance_id": {
+                    "type": "integer"
+                },
+                "balance_type": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "balance_id",
+                "balance_type",
+                "value"
+            ],
+            "title": "Balance"
+        },
+        "Debt": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "service_id": {
+                    "type": "integer"
+                },
+                "service_type": {
+                    "type": "string"
+                },
+                "debt_value": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "debt_value",
+                "service_id",
+                "service_type"
+            ],
+            "title": "Debt"
+        },
+        "Settings": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "mode": {
+                    "type": "string"
+                },
+                "avaliable_billings": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "avaliable_balances": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "currency": {
+                    "type": "string"
+                },
+                "full_user": {
+                    "type": "boolean"
+                }
+            },
+            "required": [
+                "avaliable_balances",
+                "avaliable_billings",
+                "currency",
+                "full_user",
+                "mode"
+            ],
+            "title": "Settings"
+        }
+    }
+}
