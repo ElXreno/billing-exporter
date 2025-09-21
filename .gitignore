@@ -1,0 +1,4 @@
+/.direnv
+/result
+/billing-exporter
+heaptrack.*.zst
